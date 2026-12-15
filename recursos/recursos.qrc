@@ -1,1 +1,2 @@
-<RCC><qresource prefix="/"><file>carometro.png</file></qresource></RCC>
+<RCC><qresource prefix="/"><file>carometro.png</file>    <file alias="LICENSE">../LICENSE</file>
+    </qresource></RCC>

@@ -5,18 +5,24 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QDragEnterEvent>
 #include <QFileDialog>
+#include <QFile>
 #include <QFileInfo>
+#include <QFontDatabase>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenuBar>
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPainter>
+#include <QPlainTextEdit>
 #include <QProgressDialog>
 #include <QPushButton>
 #include <QSaveFile>
@@ -66,6 +72,10 @@ private:
 
 namespace {
 const int kTurmaPelaAba = -1;
+const QString kAutor = QStringLiteral("https://github.com/alexandreafz/alexandreafz");
+const QString kProjeto = QStringLiteral("https://github.com/alexandreafz/PicBinder-Carometro");
+const QString kPicBinder = QStringLiteral("https://github.com/alexandreafz/picbinder");
+const QString kPicBinderAuto = QStringLiteral("https://github.com/alexandreafz/PicBinderAuto");
 
 QString plural(int n, const QString &um, const QString &varios)
 {
@@ -171,7 +181,6 @@ Janela::Janela()
     vPdf->addLayout(hMarcar);
     vPdf->addLayout(form);
 
-    auto *botaoAjuda = new QPushButton(tl("Ajuda", "Help"));
     m_gerar = new QPushButton(tl("Gerar carômetros", "Create photo rosters"));
     m_gerar->setDefault(true);
     QFont negrito = m_gerar->font();
@@ -191,7 +200,6 @@ Janela::Janela()
         emit idiomaTrocado();
     });
     hGerar->addWidget(idiomas);
-    hGerar->addWidget(botaoAjuda);
     hGerar->addWidget(m_gerar, 1);
 
     auto *esquerda = new QWidget;
@@ -240,7 +248,8 @@ Janela::Janela()
     auto *vCentro = new QVBoxLayout(centro);
     vCentro->addWidget(divisor);
     setCentralWidget(centro);
-    resize(1220, 740);
+    criarMenu();
+    resize(1220, 764);
 
     connect(botaoLista, &QPushButton::clicked, this, [this] {
         const QString f = QFileDialog::getOpenFileName(
@@ -264,7 +273,6 @@ Janela::Janela()
     });
     connect(m_listaCelular, &QPushButton::clicked, this, &Janela::salvarListaDoCelular);
     connect(m_salvarSemFoto, &QPushButton::clicked, this, &Janela::salvarSemFoto);
-    connect(botaoAjuda, &QPushButton::clicked, this, &Janela::ajuda);
     connect(m_gerar, &QPushButton::clicked, this, &Janela::gerar);
     const auto marcar = [this](Qt::CheckState e) {
         for (int i = 0; i < m_turmas->topLevelItemCount(); ++i)
@@ -670,13 +678,90 @@ void Janela::salvarSemFoto()
     salvar(this, f, csvDoPicBinder(faltam));
 }
 
+void Janela::criarMenu()
+{
+    const auto abrir = [](const QString &url) { return [url] { QDesktopServices::openUrl(QUrl(url)); }; };
+    QMenu *m = menuBar()->addMenu(tl("Aj&uda", "&Help"));
+    m->addAction(tl("&Como usar", "How to &use"), QKeySequence(Qt::Key_F1), this, &Janela::ajuda);
+    m->addAction(tl("&Tutorial com imagens", "Illustrated &tutorial"), this,
+                 abrir(kProjeto + tl("/blob/main/docs/tutorial.pt-BR.md", "/blob/main/docs/tutorial.en.md")));
+    m->addSeparator();
+    m->addAction(tl("&Página do projeto", "&Project page"), this, abrir(kProjeto));
+    m->addAction(QStringLiteral("Pic&Binder (Android)"), this, abrir(kPicBinder));
+    m->addAction(QStringLiteral("PicBinder &Auto (Android)"), this, abrir(kPicBinderAuto));
+    m->addSeparator();
+    m->addAction(tl("&Licença MIT", "MIT &License"), this, &Janela::licenca);
+    QAction *a = m->addAction(tl("&Sobre o %1", "Ab&out %1").arg(windowTitle()), this, &Janela::sobre);
+    a->setMenuRole(QAction::AboutRole);
+}
+
+void Janela::sobre()
+{
+    const auto link = [](const QString &url, const QString &nome) {
+        return QStringLiteral("<a href=\"%1\">%2</a>").arg(url, nome);
+    };
+    QMessageBox m(QMessageBox::NoIcon, tl("Sobre o %1", "About %1").arg(windowTitle()),
+                  QStringLiteral("<h3>%1 %2</h3>").arg(windowTitle(), QStringLiteral(APP_VERSION))
+                      + tl("<p>Gera o carômetro das turmas em PDF a partir da lista dos alunos e das fotos tiradas com o PicBinder.</p>",
+                           "<p>Creates class photo rosters in PDF from the student list and the photos taken with PicBinder.</p>")
+                      + tl("<p>Autor: %1 · Licença MIT<br>Copyright © 2026 Alexandre Ferreira</p>",
+                           "<p>Author: %1 · MIT License<br>Copyright © 2026 Alexandre Ferreira</p>")
+                            .arg(link(kAutor, QStringLiteral("Alexandre Ferreira")))
+                      + QStringLiteral("<p>") + link(kProjeto, tl("Página do projeto", "Project page")) + QStringLiteral("</p><p>")
+                      + link(kPicBinder, QStringLiteral("PicBinder"))
+                      + tl(" – o app de fotos para Android<br>", " – the photo app for Android<br>")
+                      + link(kPicBinderAuto, QStringLiteral("PicBinder Auto"))
+                      + tl(" – digitaliza várias páginas sem tocar na tela (Android)</p>",
+                           " – hands-free multi-page scanning (Android)</p>")
+                      + tl("<p><small>Usa o Qt 6 (LGPL v3) e a fonte Liberation Sans (SIL OFL 1.1).</small></p>",
+                           "<p><small>Uses Qt 6 (LGPL v3) and the Liberation Sans font (SIL OFL 1.1).</small></p>"),
+                  QMessageBox::NoButton, this);
+    m.setTextFormat(Qt::RichText);
+    m.setTextInteractionFlags(Qt::TextBrowserInteraction);
+    m.setIconPixmap(windowIcon().pixmap(64, 64));
+    QPushButton *lic = m.addButton(tl("Licença", "License"), QMessageBox::ActionRole);
+    // Abre por cima, sem fechar o "Sobre".
+    lic->disconnect();
+    connect(lic, &QPushButton::clicked, this, &Janela::licenca);
+    QPushButton *fechar = m.addButton(tl("Fechar", "Close"), QMessageBox::RejectRole);
+    m.setDefaultButton(fechar);
+    m.setEscapeButton(fechar);
+    m.exec();
+}
+
+void Janela::licenca()
+{
+    QFile f(QStringLiteral(":/LICENSE"));
+    QString texto;
+    if (f.open(QIODevice::ReadOnly))
+        texto = QString::fromUtf8(f.readAll());
+    QDialog d(QApplication::activeModalWidget() ? QApplication::activeModalWidget() : this);
+    d.setWindowTitle(tl("Licença MIT", "MIT License"));
+    auto *t = new QPlainTextEdit(texto);
+    t->setReadOnly(true);
+    t->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    auto *b = new QDialogButtonBox;
+    b->addButton(tl("Fechar", "Close"), QDialogButtonBox::RejectRole);
+    connect(b, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    auto *v = new QVBoxLayout(&d);
+    v->addWidget(t);
+    v->addWidget(b);
+    // A maior linha da licença tem 86 letras; sobra espaço para a barra de rolagem.
+    d.resize(QFontMetrics(t->font()).horizontalAdvance(QLatin1Char('m')) * 88 + 60, 480);
+    d.exec();
+}
+
 void Janela::ajuda()
 {
-    QMessageBox m(QMessageBox::NoIcon, tl("Ajuda", "Help"),
+    QMessageBox m(QMessageBox::NoIcon, tl("Como usar", "How to use"),
                   tl("<h3>%2 %1</h3><p><b>1. Lista dos alunos.</b> Uma planilha do Excel (.xlsx), do LibreOffice (.ods) ou um .csv, com três colunas: matrícula (ou RE), nome e turma. A ordem das colunas não importa. Se as turmas estão em abas separadas, vale o nome da aba.</p><p><b>2. Fotos.</b> A pasta com as fotos. O programa acha cada aluno pela matrícula no nome da foto: <tt>902717.jpg</tt> ou <tt>2A_902717.jpg</tt>, como o PicBinder salva no modo Lista. As subpastas também contam. Se houver duas fotos do mesmo aluno, vale a mais nova.</p><p><b>3. Carômetros.</b> Marque as turmas e clique em Gerar: sai um PDF por turma (2A.pdf, 2B.pdf…), em A4 deitado, com oito fotos por página.</p><p><b>Sem foto.</b> A aba mostra quem ainda não tem foto. “Salvar esta lista” cria um .csv só com esses alunos, para importar no celular e fotografar depois.</p>",
                      "<h3>%2 %1</h3><p><b>1. Student list.</b> An Excel (.xlsx) or LibreOffice (.ods) spreadsheet, or a .csv, with three columns: student ID, name and class. The column order does not matter. If each class is on its own sheet, the sheet name is used.</p><p><b>2. Photos.</b> The folder with the photos. The program finds each student by the ID in the photo name: <tt>902717.jpg</tt> or <tt>2A_902717.jpg</tt>, as PicBinder saves them in List mode. Subfolders count too. If a student has two photos, the newest one is used.</p><p><b>3. Photo rosters.</b> Select the classes and click Create: you get one PDF per class (2A.pdf, 2B.pdf…), in landscape A4, with eight photos per page.</p><p><b>No photo.</b> This tab shows who still has no photo. “Save this list” creates a .csv with only those students, to import on the phone and photograph later.</p>")
-                      .arg(QStringLiteral(APP_VERSION), windowTitle()),
+                      .arg(QStringLiteral(APP_VERSION), windowTitle())
+                      + tl("<p><b>Mais ajuda.</b> Na <a href=\"%1\">página do projeto no GitHub</a> há um <a href=\"%2\">tutorial com imagens</a>, do celular ao PDF, as soluções para os problemas mais comuns e as novas versões.</p>",
+                           "<p><b>More help.</b> The <a href=\"%1\">project page on GitHub</a> has an <a href=\"%2\">illustrated tutorial</a>, from the phone to the PDF, solutions to common problems and new versions.</p>")
+                            .arg(kProjeto, kProjeto + tl("/blob/main/docs/tutorial.pt-BR.md", "/blob/main/docs/tutorial.en.md")),
                   QMessageBox::NoButton, this);
+    m.setTextInteractionFlags(Qt::TextBrowserInteraction);
     m.setTextFormat(Qt::RichText);
     m.addButton(tl("Fechar", "Close"), QMessageBox::AcceptRole);
     m.exec();

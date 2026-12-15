@@ -43,7 +43,10 @@ private:
     void gerar();
     void salvarListaDoCelular();
     void salvarSemFoto();
+    void criarMenu();
     void ajuda();
+    void sobre();
+    void licenca();
     Opcoes opcoes() const;
     QList<int> marcadas() const;
     QString pastaDeSaida() const;
