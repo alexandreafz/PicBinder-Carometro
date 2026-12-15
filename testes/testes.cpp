@@ -35,7 +35,7 @@ private slots:
     void planilhas_data()
     {
         QTest::addColumn<QString>("arquivo");
-        for (const char *n : {"alunos.xlsx", "alunos.ods", "alunos.csv", "abas.xlsx"})
+        for (const char *n : {"alunos.xlsx", "alunos.ods", "alunos.csv", "abas.xlsx", "students.xlsx"})
             QTest::newRow(n) << QString::fromLatin1(n);
     }
     void planilhas()

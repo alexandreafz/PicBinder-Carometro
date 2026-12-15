@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cria o exemplo com alunos fictícios (retratos desenhados) usado nos testes e
-no tutorial: testes/dados/{alunos.xlsx,alunos.ods,alunos.csv,fotos/}."""
+no tutorial: testes/dados/{alunos.xlsx,alunos.ods,alunos.csv,students.xlsx,abas.xlsx,fotos/}."""
 import os, random, subprocess, sys
 import openpyxl
 from PIL import Image, ImageDraw
@@ -86,6 +86,8 @@ def main(largura=360):
     for l in linhas: s.append(l)
     s.column_dimensions['B'].width = 38
     w.save(f'{D}/alunos.xlsx')
+    s['A1'], s['B1'], s['C1'] = 'Student ID', 'Name', 'Class'
+    w.save(f'{D}/students.xlsx')
     with open(f'{D}/alunos.csv', 'w', encoding='utf-8-sig', newline='') as f:
         f.write('RE;NOME;Turma\r\n' + ''.join(f'{a};{b};{c}\r\n' for a, b, c in linhas))
     # Uma aba por turma, colunas em outra ordem e linha de título da escola

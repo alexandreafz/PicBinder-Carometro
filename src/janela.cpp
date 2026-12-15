@@ -591,6 +591,7 @@ void Janela::gerar()
     std::atomic_int feitas = 0;
     std::atomic_bool cancelar = false;
     int prontos = 0;
+    bool interrompido = false;  // fechar a barra de progresso também emite canceled()
     QStringList erros, ilegiveis;
     const Opcoes o = opcoes();
     QThread *t = QThread::create([&] {
@@ -604,8 +605,10 @@ void Janela::gerar()
             ilegiveis << c.ilegiveis();
             if (ok)
                 ++prontos;
-            else if (cancelar)
+            else if (cancelar) {
+                interrompido = true;
                 break;
+            }
             else
                 erros << erro;
         }
@@ -619,7 +622,7 @@ void Janela::gerar()
     delete t;
     progresso.close();
 
-    QString texto = cancelar ? tl("Cancelado. ", "Canceled. ") : QString();
+    QString texto = interrompido ? tl("Cancelado. ", "Canceled. ") : QString();
     texto += prontos == 1 ? tl("1 carômetro pronto em:", "1 photo roster saved to:") : tl("%1 carômetros prontos em:", "%1 photo rosters saved to:").arg(prontos);
     texto += u'\n' + m_campoSaida->text();
     if (!ilegiveis.isEmpty())

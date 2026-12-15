@@ -27,7 +27,7 @@ foreach ($l in 'pt', 'en') {
   $fotos = if ($l -eq 'pt') { "$doc\Fotos" } else { "$doc\Photos" }
   $lista = if ($l -eq 'pt') { "$doc\alunos.xlsx" } else { "$doc\students.xlsx" }
   New-Item -ItemType Directory -Force $fotos | Out-Null
-  Copy-Item testes\dados\alunos.xlsx $lista
+  Copy-Item $(if ($l -eq 'pt') { 'testes\dados\alunos.xlsx' } else { 'testes\dados\students.xlsx' }) $lista
   Copy-Item testes\dados\fotos\*.jpg $fotos
   $exe = "$PWD\PicBinder-Carometro\picbinder-carometro.exe"
   # 1: vazio; 2: com a lista e as fotos; 3: aba "Sem foto"; 4: pronto
