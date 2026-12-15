@@ -3,3 +3,4 @@ dist/
 PicBinder-Carometro/
 capturas/
 *.local.*
+__pycache__/
