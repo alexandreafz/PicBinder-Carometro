@@ -38,7 +38,7 @@ What ties it all together is the **student ID**: it is in the spreadsheet and be
 
 ### 1.2 Install on Linux
 
-- **Debian 13 or newer:** on the [download page](https://github.com/alexandreafz/PicBinder-Carometro/releases/latest), get the `.deb` file and install it with `sudo apt install ./picbinder-carometro_1.0.0_amd64.deb`.
+- **Debian 13 or newer:** on the [download page](https://github.com/alexandreafz/PicBinder-Carometro/releases/latest), get the `.deb` file and install it with `sudo apt install ./picbinder-carometro_1.0.1_amd64.deb`.
 - **Other distributions:** download the `.AppImage`. In the file properties, allow it to run as a program (or use `chmod +x`) and double-click it.
 
 ### 1.3 Prepare the spreadsheet

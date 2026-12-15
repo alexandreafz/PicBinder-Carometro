@@ -38,7 +38,7 @@ O que liga tudo é a **matrícula (RE)**: ela está na planilha e vira o nome da
 
 ### 1.2 Instalar no Linux
 
-- **Debian 13 ou mais novo:** na [página de download](https://github.com/alexandreafz/PicBinder-Carometro/releases/latest), baixe o arquivo `.deb` e instale com `sudo apt install ./picbinder-carometro_1.0.0_amd64.deb`.
+- **Debian 13 ou mais novo:** na [página de download](https://github.com/alexandreafz/PicBinder-Carometro/releases/latest), baixe o arquivo `.deb` e instale com `sudo apt install ./picbinder-carometro_1.0.1_amd64.deb`.
 - **Outras distribuições:** baixe o `.AppImage`. Nas propriedades do arquivo, marque que ele pode ser executado (ou use `chmod +x`) e abra com dois cliques.
 
 ### 1.3 Preparar a planilha
