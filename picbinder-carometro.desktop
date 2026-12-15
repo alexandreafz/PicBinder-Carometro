@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=PicBinder Photo Roster
+Name[pt]=PicBinder Carômetro
+Name[pt_BR]=PicBinder Carômetro
+Comment=Creates class photo rosters in PDF
+Comment[pt]=Gera o carômetro das turmas em PDF
+Comment[pt_BR]=Gera o carômetro das turmas em PDF
+Exec=picbinder-carometro
+Icon=picbinder-carometro
+Categories=Office;Education;
+Terminal=false

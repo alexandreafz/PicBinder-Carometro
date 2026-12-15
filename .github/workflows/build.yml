@@ -1,0 +1,110 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.8.3
+          arch: win64_mingw
+          tools: tools_mingw1310
+          add-tools-to-path: true
+          cache: true
+      - name: Build
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:IQTA_TOOLS\mingw1310_64\bin;$env:PATH"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTESTES=ON -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+          cmake --build build
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          ctest --test-dir build --output-on-failure
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Package
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:IQTA_TOOLS\mingw1310_64\bin;$env:PATH"
+          $v = (Select-String -Path CMakeLists.txt -Pattern '^project\(picbinder-carometro VERSION ([\d.]+)').Matches[0].Groups[1].Value
+          New-Item -ItemType Directory PicBinder-Carometro, dist | Out-Null
+          Copy-Item build\picbinder-carometro.exe PicBinder-Carometro
+          Copy-Item LICENSE, recursos\LICENCA-FONTE.txt PicBinder-Carometro
+          windeployqt --release --compiler-runtime --no-opengl-sw --no-system-d3d-compiler PicBinder-Carometro\picbinder-carometro.exe
+          Compress-Archive PicBinder-Carometro "dist\PicBinder-Carometro-$v-Windows-portable.zip"
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersao=$v" packaging\windows.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Screenshots
+        if: github.event_name == 'workflow_dispatch'
+        shell: powershell
+        run: packaging\capturas-windows.ps1
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with: { name: capturas-windows, path: capturas }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist }
+
+  appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.8.3
+          modules: qtwaylandcompositor
+          cache: true
+      - name: Build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libegl1 libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libfuse2
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTESTES=ON -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+          DESTDIR=$PWD/AppDir cmake --install build
+      - name: Package
+        run: |
+          V=$(sed -n 's/^project(picbinder-carometro VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          mkdir dist
+          export EXTRA_PLATFORM_PLUGINS="libqwayland-generic.so;libqwayland-egl.so;libqoffscreen.so" EXTRA_QT_MODULES="waylandclient"
+          export LDAI_OUTPUT=dist/PicBinder-Carometro-$V-Linux-x86_64.AppImage
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
+          QT_QPA_PLATFORM=offscreen dist/*.AppImage --lang en --list testes/dados/alunos.xlsx --photos testes/dados/fotos --output /tmp/pdf --generate
+      - uses: actions/upload-artifact@v4
+        with: { name: appimage, path: dist }
+
+  deb:
+    runs-on: ubuntu-24.04
+    container: debian:13
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends g++ cmake make qt6-base-dev git ca-certificates
+      - uses: actions/checkout@v4
+      - run: packaging/build-deb.sh
+      - run: |
+          apt-get install -y --no-install-recommends ./dist/*.deb
+          QT_QPA_PLATFORM=offscreen picbinder-carometro --lang en --list testes/dados/alunos.ods --photos testes/dados/fotos --output /tmp/pdf --generate
+      - uses: actions/upload-artifact@v4
+        with: { name: deb, path: dist }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, appimage, deb]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: cd dist && sha256sum * > SHA256SUMS.txt && gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "$GITHUB_REF_NAME" *
+        env:
+          GH_TOKEN: ${{ github.token }}
