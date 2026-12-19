@@ -51,9 +51,7 @@ cmake --build build
 ctest --test-dir build
 ```
 
-### ☕ Support the project
-
-<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="60" width="217"></a>
+### About
 
 **Author:** Alexandre Ferreira — [github.com/alexandreafz](https://github.com/alexandreafz/alexandreafz) · <picbinder.app@gmail.com>
 
@@ -110,9 +108,7 @@ cmake --build build
 ctest --test-dir build
 ```
 
-### ☕ Apoie o projeto
-
-<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
+### Sobre
 
 **Autor:** Alexandre Ferreira — [github.com/alexandreafz](https://github.com/alexandreafz/alexandreafz) · <picbinder.app@gmail.com>
 
