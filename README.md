@@ -58,8 +58,7 @@ ctest --test-dir build
 **Author:** Alexandre Ferreira — [github.com/alexandreafz](https://github.com/alexandreafz/alexandreafz) · <picbinder.app@gmail.com>
 
 **Project page:** [PicBinder-Carometro](https://github.com/alexandreafz/PicBinder-Carometro) · **See also:**
-[PicBinder](https://github.com/alexandreafz/picbinder), the photo app for Android ([app page](https://alexandreafz.github.io/picbinder/app/)), and
-[PicBinder Auto](https://github.com/alexandreafz/PicBinderAuto), hands-free multi-page scanning
+[PicBinder](https://github.com/alexandreafz/picbinder), the photo app for Android ([app page](https://alexandreafz.github.io/picbinder/app/))
 
 **License:** [MIT](LICENSE). Embedded font: Liberation Sans Bold ([SIL OFL 1.1](recursos/LICENCA-FONTE.txt)).
 The students in the pictures and in `testes/dados` are fictional.
@@ -118,8 +117,7 @@ ctest --test-dir build
 **Autor:** Alexandre Ferreira — [github.com/alexandreafz](https://github.com/alexandreafz/alexandreafz) · <picbinder.app@gmail.com>
 
 **Página do projeto:** [PicBinder-Carometro](https://github.com/alexandreafz/PicBinder-Carometro) · **Veja também:**
-o [PicBinder](https://github.com/alexandreafz/picbinder), o app de fotos para Android ([página do app](https://alexandreafz.github.io/picbinder/app/)), e o
-[PicBinder Auto](https://github.com/alexandreafz/PicBinderAuto), que digitaliza várias páginas sem tocar na tela
+o [PicBinder](https://github.com/alexandreafz/picbinder), o app de fotos para Android ([página do app](https://alexandreafz.github.io/picbinder/app/))
 
 **Licença:** [MIT](LICENSE). Fonte embutida: Liberation Sans Bold ([SIL OFL 1.1](recursos/LICENCA-FONTE.txt)).
 Os alunos das imagens e de `testes/dados` são fictícios.
