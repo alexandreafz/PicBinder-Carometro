@@ -92,6 +92,25 @@ Na [versão mais recente][release]:
 Passo a passo, com imagens, do celular ao PDF:
 **[ler aqui](docs/tutorial.pt-BR.md)** · [PDF](docs/PicBinder-Carometro-Tutorial.pdf)
 
+### 🔁 Nos anos seguintes: só os alunos novos
+
+Você fotografa a escola inteira **uma vez só**. Como a foto é ligada ao aluno pela **matrícula (RE)**, e não pela turma, ela continua valendo quando ele passa de série ou muda de turma. A partir do segundo ano, só é preciso fotografar:
+
+- **Os alunos da série de ingresso** na escola (por exemplo, a 1ª série do Ensino Médio).
+- **Os alunos novos nas outras séries**, como os que vieram transferidos.
+
+Exemplo: a foto `1A_904195.jpg`, tirada quando a aluna estava no 1A, aparece sozinha no carômetro do 2A no ano seguinte e no do 3A no outro. Não é preciso renomear nem mudar a foto de pasta.
+
+**Como fazer a cada ano:**
+
+1. Guarde as fotos de todos os anos no computador, dentro de uma mesma pasta. Pode ter subpastas, como `2026` e `2027`.
+2. No começo do ano, abra no PicBinder Carômetro a **lista nova**, com as turmas do ano, e escolha essa pasta das fotos.
+3. Veja a aba **Sem foto**: ela mostra só quem falta, ou seja, os ingressantes e os alunos novos.
+4. Clique em **Salvar esta lista…**, importe o arquivo num botão novo do PicBinder e fotografe só esses alunos.
+5. Copie as fotos novas para a mesma pasta e gere os carômetros de todas as turmas.
+
+> **Atenção:** Isso vale enquanto o aluno mantém o mesmo RE. Se a foto de alguém ficou muito antiga, tire outra e apague a anterior da pasta.
+
 ### 📋 Como usar a planilha de chamada (`Planilha-EM_….csv`)
 
 Esta ajuda é para quem tem a planilha de chamada em `.csv`, um arquivo por turma, com as colunas
