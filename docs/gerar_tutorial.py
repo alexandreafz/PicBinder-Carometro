@@ -9,7 +9,7 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.alexandre.picbinder'
 
 # Blocos: ('h2', título) ('h3', título) ('p', texto) ('ul'/'ol', [itens])
 # ('dica', texto) ('cel', [(imagem, legenda)…]) ('pc', imagem, legenda)
-# ('tab', [linhas]) — **negrito**, `código` e [link](url) no texto.
+# ('tab', [linhas]) ('pre', texto); com '+' na frente ('+p'), só sai no PDF — **negrito**, `código` e [link](url) no texto.
 PT = dict(arquivo='tutorial.pt-BR.md', pdf='PicBinder-Carometro-Tutorial.pdf', lang='pt-BR',
  titulo='Carômetro passo a passo', sub='Do celular ao PDF, com o PicBinder e o PicBinder Carômetro',
  outra='🇺🇸 [English](tutorial.en.md)', dica='Dica', blocos=[
@@ -41,6 +41,7 @@ PT = dict(arquivo='tutorial.pt-BR.md', pdf='PicBinder-Carometro-Tutorial.pdf', l
  ('ul', ['A ordem das colunas não importa, e pode haver outras colunas: o programa usa só essas três.',
          'Se cada turma está numa aba separada, também serve: vale o nome da aba como turma.',
          'O carômetro sai na ordem da lista.']),
+ ('+dica', 'A sua planilha é a de chamada, com QUADRO AULA, RE, NOME e as datas das aulas? Veja a parte **Extra**, no fim deste tutorial.'),
  ('h3', '1.4 Abrir a lista no programa'),
  ('p', 'No PicBinder Carômetro, clique em **Abrir lista…** e escolha a planilha (ou arraste a planilha para a janela). Confira embaixo quantos alunos e turmas o programa encontrou. Se ele errar alguma coluna, troque nas caixas **Matrícula/RE**, **Nome** e **Turma**.'),
  ('pc', 'pc-pt-1-vazio.png', 'A janela ao abrir, no Windows. Os três passos ficam à esquerda; a prévia, à direita.'),
@@ -101,6 +102,40 @@ PT = dict(arquivo='tutorial.pt-BR.md', pdf='PicBinder-Carometro-Tutorial.pdf', l
          '**“Este arquivo é do Excel antigo (.xls) ou tem senha”.** Abra a planilha e salve como .xlsx, sem senha.',
          '**“Não foi possível gravar”.** O PDF antigo está aberto em outro programa. Feche e gere de novo.',
          '**Aluno que mudou de turma.** Mude a turma na planilha e gere de novo. A foto continua valendo, mesmo com a turma antiga no nome.']),
+ ('+h2', 'Extra · Como usar a planilha de chamada (Planilha-EM_….csv)'),
+ ('+p', 'Esta parte é para quem tem a planilha de chamada em `.csv`, um arquivo por turma, com as colunas **QUADRO AULA**, **RE**, **NOME** e, da coluna D em diante, as datas das aulas. Ela é assim (dados fictícios):'),
+ ('+tab', [['A', 'B', 'C', 'D', 'E', 'F…'],
+          ['QUADRO AULA', 'RE', 'NOME', '02/03 07:30', '04/03 08:15', '09/03 07:30…'],
+          ['5810234', '204115', 'FERNANDA MONTENEGRO', '', '', ''],
+          ['5810247', '204128', 'LÁZARO RAMOS', '', '', ''],
+          ['5810259', '204133', 'TAÍS ARAÚJO', '', '', ''],
+          ['5810266', '204147', 'WAGNER MOURA', '', '', ''],
+          ['5810278', '204152', 'SÔNIA BRAGA', '', '', ''],
+          ['5810283', '204169', 'SELTON MELLO', '', '', ''],
+          ['5810291', '204174', 'GLÓRIA PIRES', '', '', ''],
+          ['5810305', '204186', 'TONY RAMOS', '', '', ''],
+          ['5810312', '204191', 'DIRA PAES', '', '', ''],
+          ['5810326', '204203', 'RODRIGO SANTORO', '', '', '']]),
+ ('+h3', '1. Deixar só o RE e o NOME'),
+ ('+p', 'Abra o arquivo no Excel ou no LibreOffice Calc e apague as colunas **nesta ordem**:'),
+ ('+ol', ['**Da coluna D em diante** (as datas): clique na letra **D**, vá até a última coluna, clique na letra dela com **Shift** apertado, clique com o botão direito e escolha **Excluir** (ou **Excluir colunas**).',
+         '**A primeira coluna, a A** (QUADRO AULA): clique com o botão direito na letra **A** e escolha **Excluir**.']),
+ ('+dica', 'O PicBinder usa a **primeira coluna** como código da foto. Se a QUADRO AULA ficar, as fotos saem com o número errado, e o PicBinder Carômetro não acha os alunos.'),
+ ('+p', 'Salve **em .csv** com o nome da turma, por exemplo `2M1A.csv`. No Excel, escolha o tipo **CSV UTF-8**, para não estragar os acentos. O arquivo fica assim:'),
+ ('+pre', 'RE;NOME\n204115;FERNANDA MONTENEGRO\n204128;LÁZARO RAMOS\n204133;TAÍS ARAÚJO\n204147;WAGNER MOURA\n204152;SÔNIA BRAGA\n204169;SELTON MELLO\n204174;GLÓRIA PIRES\n204186;TONY RAMOS\n204191;DIRA PAES\n204203;RODRIGO SANTORO'),
+ ('+h3', '2. No PicBinder (celular)'),
+ ('+ol', ['Mande o `2M1A.csv` para o celular (cabo USB, Google Drive ou e-mail) e salve em **Downloads**.',
+         'No PicBinder, toque em **Nova pasta** e dê o nome da turma, por exemplo `2M1A`.',
+         'Em **Modo**, ligue **Lista** (faz parte do Pro), toque em **Importar arquivo** e escolha o `2M1A.csv`.',
+         'Confira os primeiros nomes: o número ao lado de cada um tem que ser o **RE**.',
+         'Deixe **Usar o nome da pessoa** desligado e toque em **Criar**.',
+         'Fotografe os alunos, um toque para cada um. As fotos saem com o RE: `204115.jpg`, `204128.jpg`…']),
+ ('+p', 'Para outra turma, repita com o arquivo dela: um botão para cada turma.'),
+ ('+h3', '3. No PicBinder Carômetro (computador)'),
+ ('+ol', ['Copie do celular para o computador a pasta das fotos: **Pictures › PicBinder › 2M1A**.',
+         'Clique em **Abrir lista…** e escolha **o mesmo** `2M1A.csv`. Como o arquivo não tem a coluna da turma, o programa usa o nome do arquivo: **2M1A**.',
+         'Clique em **Escolher pasta…** e escolha a pasta das fotos.',
+         'Confira a **Prévia** e clique em **Gerar carômetros**. Sai o `2M1A.pdf`.']),
  ])
 
 EN = dict(arquivo='tutorial.en.md', pdf='PicBinder-Photo-Roster-Tutorial.pdf', lang='en',
@@ -205,6 +240,7 @@ h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid } p { margin: 0 0 
 code { font: 9.6pt "Liberation Mono", monospace; background: #eef1f5; padding: 0 1mm; border-radius: 3px } a { color: #1f5fa8 }
 .dica { background: #fdf4e7; border-left: 4px solid #e8912d; padding: 3mm 4mm; margin: 4mm 0; break-inside: avoid }
 table { border-collapse: collapse; margin: 2mm 0 4mm } td, th { border: 1px solid #c5ccd6; padding: 1.2mm 4mm; text-align: left } th { background: #e8eef6 }
+tr { break-inside: avoid } pre { font: 9.6pt/1.4 "Liberation Mono", monospace; background: #eef1f5; padding: 3mm 4mm; border-radius: 3px; break-inside: avoid }
 figure { margin: 4mm 0 5mm; break-inside: avoid; text-align: center } figure img { max-width: 84%; border: 1px solid #c5ccd6 } figcaption { font-size: 9.5pt; color: #55606e; margin-top: 1.5mm }
 .cels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 4mm; margin: 3mm 0 5mm } .cels figure { margin: 0; text-align: left } .cels img { width: 76%; border-radius: 8px } .cels figcaption { color: #1d232b; font-size: 10pt; line-height: 1.35 }
 '''
@@ -221,6 +257,7 @@ def gerar(d):
     md = [f"# {d['titulo']}", d['sub'], d['outra'] + f" · 📄 [PDF]({d['pdf']})"]
     ht = [f"<h1>{d['titulo']}</h1><p class=sub>{d['sub']}</p>"]
     for tipo, *r in d['blocos']:
+        n_md, so_pdf, tipo = len(md), tipo[0] == '+', tipo.lstrip('+')
         if tipo in ('h2', 'h3'):
             md.append({'h2': '## ', 'h3': '### '}[tipo] + r[0]); ht.append(f'<{tipo}>{em_html(r[0])}</{tipo}>')
         elif tipo == 'p':
@@ -230,6 +267,8 @@ def gerar(d):
             ht.append(f'<{tipo}>' + ''.join(f'<li>{em_html(x)}</li>' for x in r[0]) + f'</{tipo}>')
         elif tipo == 'dica':
             md.append(f"> **{d['dica']}:** {r[0]}"); ht.append(f"<div class=dica><b>{d['dica']}:</b> {em_html(r[0])}</div>")
+        elif tipo == 'pre':
+            md.append(f'```\n{r[0]}\n```'); ht.append(f'<pre>{html.escape(r[0])}</pre>')
         elif tipo == 'tab':
             l = r[0]
             md.append('\n'.join(['| ' + ' | '.join(l[0]) + ' |', '|' + '---|' * len(l[0])] + ['| ' + ' | '.join(x) + ' |' for x in l[1:]]))
@@ -240,6 +279,7 @@ def gerar(d):
             linhas = [r[0][i:i + 3] for i in range(0, len(r[0]), 3)]
             md.append('<table>\n' + '\n'.join('<tr>\n' + '\n'.join(f'<td width="33%" valign="top"><img src="img/{i}" alt="{html.escape(re.sub(r"[*`]", "", t))}"><br>{em_html(t)}</td>' for i, t in l) + '\n</tr>' for l in linhas) + '\n</table>')
             ht.append('<div class=cels>' + ''.join(f'<figure><img src="img/{i}"><figcaption>{em_html(t)}</figcaption></figure>' for i, t in r[0]) + '</div>')
+        if so_pdf: del md[n_md:]
         for i in ([r[0]] if tipo == 'pc' else [x[0] for x in r[0]] if tipo == 'cel' else []):
             if not os.path.exists(f'{AQUI}/img/{i}'): print('falta a imagem', i)
     open(f"{AQUI}/{d['arquivo']}", 'w').write('\n\n'.join(md) + '\n')
@@ -249,5 +289,7 @@ def gerar(d):
     os.remove(pagina)
 
 
+# Sem argumento gera os dois; "pt-BR" ou "en" gera só um.
 for d in (PT, EN):
-    gerar(d)
+    if len(sys.argv) < 2 or d['lang'] in sys.argv[1:]:
+        gerar(d)
