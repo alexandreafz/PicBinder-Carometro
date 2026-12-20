@@ -92,6 +92,75 @@ Na [versão mais recente][release]:
 Passo a passo, com imagens, do celular ao PDF:
 **[ler aqui](docs/tutorial.pt-BR.md)** · [PDF](docs/PicBinder-Carometro-Tutorial.pdf)
 
+### 📋 Como usar a planilha de chamada (`Planilha-EM_….csv`)
+
+Esta ajuda é para quem tem a planilha de chamada em `.csv`, um arquivo por turma, com as colunas
+**QUADRO AULA**, **RE**, **NOME** e, da coluna D em diante, as datas das aulas. Ela é assim
+(dados fictícios):
+
+| A | B | C | D | E | F… |
+|---|---|---|---|---|---|
+| **QUADRO AULA** | **RE** | **NOME** | **02/03 07:30** | **04/03 08:15** | **09/03 07:30…** |
+| 5810234 | 204115 | FERNANDA MONTENEGRO | | | |
+| 5810247 | 204128 | LÁZARO RAMOS | | | |
+| 5810259 | 204133 | TAÍS ARAÚJO | | | |
+| 5810266 | 204147 | WAGNER MOURA | | | |
+| 5810278 | 204152 | SÔNIA BRAGA | | | |
+| 5810283 | 204169 | SELTON MELLO | | | |
+| 5810291 | 204174 | GLÓRIA PIRES | | | |
+| 5810305 | 204186 | TONY RAMOS | | | |
+| 5810312 | 204191 | DIRA PAES | | | |
+| 5810326 | 204203 | RODRIGO SANTORO | | | |
+
+#### 1. Deixar só o RE e o NOME
+
+Abra o arquivo no Excel ou no LibreOffice Calc e apague as colunas **nesta ordem**:
+
+1. **Da coluna D em diante** (as datas): clique na letra **D**, vá até a última coluna, clique na letra dela
+   com **Shift** apertado, clique com o botão direito e escolha **Excluir** (ou **Excluir colunas**).
+2. **A primeira coluna, a A** (QUADRO AULA): clique com o botão direito na letra **A** e escolha **Excluir**.
+
+> **Importante:** o PicBinder usa a **primeira coluna** como código da foto. Se a QUADRO AULA ficar, as fotos
+> saem com o número errado, e o PicBinder Carômetro não acha os alunos.
+
+Salve **em `.csv`** com o nome da turma, por exemplo `2M1A.csv`. No Excel, escolha o tipo
+**CSV UTF-8**, para não estragar os acentos. O arquivo fica assim:
+
+```
+RE;NOME
+204115;FERNANDA MONTENEGRO
+204128;LÁZARO RAMOS
+204133;TAÍS ARAÚJO
+204147;WAGNER MOURA
+204152;SÔNIA BRAGA
+204169;SELTON MELLO
+204174;GLÓRIA PIRES
+204186;TONY RAMOS
+204191;DIRA PAES
+204203;RODRIGO SANTORO
+```
+
+#### 2. No PicBinder (celular)
+
+1. Mande o `2M1A.csv` para o celular (cabo USB, Google Drive ou e-mail) e salve em **Downloads**.
+2. No PicBinder, toque em **Nova pasta** e dê o nome da turma, por exemplo `2M1A`.
+3. Em **Modo**, ligue **Lista** (faz parte do Pro), toque em **Importar arquivo** e escolha o `2M1A.csv`.
+4. Confira os primeiros nomes: o número ao lado de cada um tem que ser o **RE**.
+5. Deixe **Usar o nome da pessoa** desligado e toque em **Criar**.
+6. Fotografe os alunos, um toque para cada um. As fotos saem com o RE: `204115.jpg`, `204128.jpg`…
+
+Para outra turma, repita com o arquivo dela: um botão para cada turma.
+
+#### 3. No PicBinder Carômetro (computador)
+
+1. Copie do celular para o computador a pasta das fotos: **Pictures › PicBinder › 2M1A**.
+2. Clique em **Abrir lista…** e escolha **o mesmo** `2M1A.csv`. Como o arquivo não tem a coluna da turma,
+   o programa usa o nome do arquivo: **2M1A**.
+3. Clique em **Escolher pasta…** e escolha a pasta das fotos.
+4. Confira a **Prévia** e clique em **Gerar carômetros**. Sai o `2M1A.pdf`.
+
+Para mais detalhes, com imagens, veja o [tutorial](docs/tutorial.pt-BR.md).
+
 ### Linha de comando
 
 ```
